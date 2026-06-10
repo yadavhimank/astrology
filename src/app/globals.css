@@ -1,26 +1,135 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Base ─────────────────────────────────────────────────────────────── */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fff7ec;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 90% 0%, rgba(229,154,46,0.16), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 0% 35%, rgba(180,105,14,0.08), transparent 55%);
+  color: #4a1a08;
+  font-family: var(--font-body), serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+/* ─── Gold gradient text ────────────────────────────────────────────────── */
+
+.gold-text {
+  background: linear-gradient(160deg, #ffc881 6%, #b4690e 45%, #b4690e 60%, #ffc881 95%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Eyebrow ───────────────────────────────────────────────────────────── */
+
+.eyebrow {
+  font-family: var(--font-display), serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b4690e;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 12px 24px;
+  border-radius: 3px;
+  border: 1.5px solid #b4690e;
+  background: transparent;
+  color: #b4690e;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #b4690e;
+  color: #fff7ec;
+}
+
+.btn-solid {
+  background: linear-gradient(160deg, #ffc881 6%, #b4690e 45%, #b4690e 60%, #ffc881 95%);
+  color: #3a1306;
+  border: none;
+  box-shadow: 0 4px 16px rgba(90,46,28,0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(90,46,28,0.14);
+}
+
+.btn-light {
+  border: 1.5px solid #ffc881;
+  color: #ffc881;
+  background: transparent;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.btn-light:hover {
+  background: #ffc881;
+  color: #3a1306;
+}
+
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 11px;
+}
+
+/* ─── Form fields ───────────────────────────────────────────────────────── */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #b4690e;
+  box-shadow: 0 0 0 3px rgba(180,105,14,0.12);
+}
+
+input.error,
+textarea.error,
+select.error {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+}
+
+.field-error {
+  font-style: italic;
+  font-size: 14px;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+@keyframes mandala-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes toast-slide-up {
+  from { transform: translate(-50%, 12px); opacity: 0; }
+  to   { transform: translate(-50%, 0);    opacity: 1; }
 }
