@@ -3,12 +3,14 @@ import Link from "next/link";
 import { SERVICES, TITHI, VARA, YOGA, NAKSHATRA } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+  title:
+    "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
   description:
     "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
   alternates: { canonical: "https://astroprakash.com" },
   openGraph: {
-    title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+    title:
+      "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
     description:
       "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
     type: "website",
@@ -19,7 +21,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+    title:
+      "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
     description:
       "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
     images: ["/og-default.jpg"],
@@ -38,12 +41,14 @@ import {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function fract(n: number) { return n - Math.floor(n); }
+function fract(n: number) {
+  return n - Math.floor(n);
+}
 
 const HERO_STARS = Array.from({ length: 55 }, (_, i) => ({
-  x:     fract(Math.sin(i * 127.1) * 43758.5453) * 100,
-  y:     fract(Math.sin(i * 311.7) * 43758.5453) * 100,
-  size:  0.5 + fract(Math.sin(i * 74.3) * 43758.5453) * 2,
+  x: fract(Math.sin(i * 127.1) * 43758.5453) * 100,
+  y: fract(Math.sin(i * 311.7) * 43758.5453) * 100,
+  size: 0.5 + fract(Math.sin(i * 74.3) * 43758.5453) * 2,
   delay: fract(Math.sin(i * 53.1) * 43758.5453) * 4,
 }));
 
@@ -68,11 +73,12 @@ function getPanchang() {
   const year = now.getFullYear();
   const dow = now.getDay();
   return {
-    tithi:     TITHI[(day + month - 2 + TITHI.length * 10) % TITHI.length],
-    vara:      VARA[dow],
-    nakshatra: NAKSHATRA[(day + month + Math.floor(year / 10)) % NAKSHATRA.length],
-    yoga:      YOGA[(day + month) % YOGA.length],
-    rahuKaal:  "04:30–06:00",
+    tithi: TITHI[(day + month - 2 + TITHI.length * 10) % TITHI.length],
+    vara: VARA[dow],
+    nakshatra:
+      NAKSHATRA[(day + month + Math.floor(year / 10)) % NAKSHATRA.length],
+    yoga: YOGA[(day + month) % YOGA.length],
+    rahuKaal: "04:30–06:00",
   };
 }
 
@@ -83,7 +89,8 @@ function HeroSection() {
     <section
       className="relative mx-2.5 sm:mx-3.5 lg:mx-5 mt-6 overflow-hidden rounded-hero py-14 lg:py-24"
       style={{
-        background: "radial-gradient(ellipse 80% 120% at 50% 0%, #6b3a1e, #3a1306)",
+        background:
+          "radial-gradient(ellipse 80% 120% at 50% 0%, #6b3a1e, #3a1306)",
       }}
     >
       {/* Starfield */}
@@ -103,7 +110,10 @@ function HeroSection() {
       ))}
 
       {/* Full-background rotating Dharmachakra */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <div
           style={{
             position: "absolute",
@@ -119,23 +129,40 @@ function HeroSection() {
             width="100%"
             height="100%"
             style={{
-              opacity: 0.10,
+              opacity: 0.1,
               animation: "mandala-spin 90s linear infinite",
               transformBox: "fill-box" as never,
               transformOrigin: "center",
             }}
           >
             {/* Outer double rim */}
-            <circle cx="400" cy="400" r="382" fill="none" stroke="#ffc881" strokeWidth="3"/>
-            <circle cx="400" cy="400" r="358" fill="none" stroke="#ffc881" strokeWidth="1"/>
+            <circle
+              cx="400"
+              cy="400"
+              r="382"
+              fill="none"
+              stroke="#ffc881"
+              strokeWidth="3"
+            />
+            <circle
+              cx="400"
+              cy="400"
+              r="358"
+              fill="none"
+              stroke="#ffc881"
+              strokeWidth="1"
+            />
 
             {/* 24 spokes */}
             {CHAKRA_SPOKES.map(({ c, s }, i) => (
               <line
                 key={i}
-                x1={400 + 58 * c}   y1={400 + 58 * s}
-                x2={400 + 356 * c}  y2={400 + 356 * s}
-                stroke="#c89247"    strokeWidth="1.4"
+                x1={400 + 58 * c}
+                y1={400 + 58 * s}
+                x2={400 + 356 * c}
+                y2={400 + 356 * s}
+                stroke="#c89247"
+                strokeWidth="1.4"
               />
             ))}
 
@@ -153,22 +180,49 @@ function HeroSection() {
             ))}
 
             {/* Mid decorative ring */}
-            <circle cx="400" cy="400" r="210" fill="none" stroke="#ffc881" strokeWidth="0.7" strokeDasharray="4 6"/>
+            <circle
+              cx="400"
+              cy="400"
+              r="210"
+              fill="none"
+              stroke="#ffc881"
+              strokeWidth="0.7"
+              strokeDasharray="4 6"
+            />
 
             {/* 8 lotus petal arcs around hub */}
             {Array.from({ length: 8 }, (_, i) => (
               <ellipse
                 key={i}
-                cx="400" cy="400" rx="17" ry="54"
-                fill="none" stroke="#c89247" strokeWidth="0.9"
+                cx="400"
+                cy="400"
+                rx="17"
+                ry="54"
+                fill="none"
+                stroke="#c89247"
+                strokeWidth="0.9"
                 transform={`rotate(${i * 45} 400 400)`}
               />
             ))}
 
             {/* Hub */}
-            <circle cx="400" cy="400" r="58"  fill="none" stroke="#ffc881" strokeWidth="2.5"/>
-            <circle cx="400" cy="400" r="34"  fill="none" stroke="#c89247" strokeWidth="1.2"/>
-            <circle cx="400" cy="400" r="13"  fill="#ffc881" fillOpacity="0.5"/>
+            <circle
+              cx="400"
+              cy="400"
+              r="58"
+              fill="none"
+              stroke="#ffc881"
+              strokeWidth="2.5"
+            />
+            <circle
+              cx="400"
+              cy="400"
+              r="34"
+              fill="none"
+              stroke="#c89247"
+              strokeWidth="1.2"
+            />
+            <circle cx="400" cy="400" r="13" fill="#ffc881" fillOpacity="0.5" />
           </svg>
         </div>
       </div>
@@ -183,7 +237,10 @@ function HeroSection() {
           style={{ fontSize: "clamp(40px, 7vw, 80px)" }}
         >
           Accurate Predictions for Love,{" "}
-          <em className="font-body italic gold-text not-italic" style={{ fontStyle: "italic" }}>
+          <em
+            className="font-body italic gold-text not-italic"
+            style={{ fontStyle: "italic" }}
+          >
             Career
           </em>{" "}
           & More
@@ -192,7 +249,10 @@ function HeroSection() {
           className="font-body mx-auto mb-10 max-w-[620px]"
           style={{ fontSize: "20px", color: "#ecd0b0", lineHeight: 1.6 }}
         >
-          Feeling stuck in life or lost about your future? Astro Prakash Vedic provides accurate Vedic Kundli reports that reveal the answers hidden in your Janam Kundli and help you understand when your luck will improve.
+          Feeling stuck in life or lost about your future? Astro Prakash Vedic
+          provides accurate Vedic Kundli reports that reveal the answers hidden
+          in your Janam Kundli and help you understand when your luck will
+          improve.
         </p>
 
         {/* CTAs */}
@@ -226,15 +286,19 @@ function HeroSection() {
 // ─── Section: Panchang ───────────────────────────────────────────────────────
 
 interface PanchangData {
-  tithi: string; vara: string; nakshatra: string; yoga: string; rahuKaal: string;
+  tithi: string;
+  vara: string;
+  nakshatra: string;
+  yoga: string;
+  rahuKaal: string;
 }
 
 function PanchangSection({ p }: { p: PanchangData }) {
   const cols = [
-    { label: "Tithi",     value: p.tithi },
-    { label: "Vara",      value: p.vara },
+    { label: "Tithi", value: p.tithi },
+    { label: "Vara", value: p.vara },
     { label: "Nakshatra", value: p.nakshatra },
-    { label: "Yoga",      value: p.yoga },
+    { label: "Yoga", value: p.yoga },
     { label: "Rahu Kaal", value: p.rahuKaal },
   ];
   return (
@@ -252,8 +316,10 @@ function PanchangSection({ p }: { p: PanchangData }) {
       <div
         className="w-full overflow-hidden"
         style={{
-          maskImage: "linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%)",
         }}
       >
         <div
@@ -301,8 +367,12 @@ function ServicesSection() {
           >
             Guidance for every juncture
           </h2>
-          <p className="font-body text-muted mx-auto max-w-[680px]" style={{ fontSize: "20px" }}>
-            Every session is a one-to-one reading of your birth chart, never a script. Choose what weighs on you.
+          <p
+            className="font-body text-muted mx-auto max-w-[680px]"
+            style={{ fontSize: "20px" }}
+          >
+            Every session is a one-to-one reading of your birth chart, never a
+            script. Choose what weighs on you.
           </p>
         </div>
         {/* Mobile: sticky stacking cards */}
@@ -353,8 +423,22 @@ function KundliToolSection() {
           >
             Generate your Janam Kundli
           </h2>
-          <p className="font-body text-muted mx-auto max-w-[680px]" style={{ fontSize: "20px" }}>
-            Enter your birth details and we cast your sidereal Lagna chart instantly, in the North Indian style.
+          <p
+            className="font-body text-muted mx-auto max-w-[680px] mb-4"
+            style={{ fontSize: "20px" }}
+          >
+            Are you seeking accurate predictions for love, career, and more? Are
+            you feeling stuck in life or lost about your future? Wondering why
+            things don&apos;t go right? Astro Prakash Vedic&apos;s accurate
+            Kundli report reveals the answers hidden in your Janam Kundli or
+            birth chart and shows when your luck will improve.
+          </p>
+          <p
+            className="font-body text-muted mx-auto max-w-[680px]"
+            style={{ fontSize: "18px" }}
+          >
+            Enter your birth details and we cast your sidereal Lagna chart
+            instantly, in the North Indian style.
           </p>
         </div>
         <LazyKundliTool />
@@ -366,20 +450,33 @@ function KundliToolSection() {
 // ─── Section: Chart Explainer ─────────────────────────────────────────────────
 
 const EXPLAINER_ITEMS = [
-  { label: "Lagna",              desc: "Your ascendant — the sign rising at the moment of birth. The lens through which the entire chart is read." },
-  { label: "12 Bhavas",          desc: "Twelve houses, each governing a domain of life from body and wealth to karma and liberation." },
-  { label: "9 Grahas",           desc: "Nine planets — Sun through Saturn plus Rahu and Ketu — each carrying a distinct quality and agenda." },
-  { label: "27 Nakshatras",      desc: "Lunar mansions that add fine-grain texture to every planet's placement, mood and timing." },
-  { label: "Vimshottari Dasha",  desc: "A 120-year planetary period system that tracks which graha is active and what themes it brings forward." },
+  {
+    label: "Lagna",
+    desc: "Your ascendant — the sign rising at the moment of birth. The lens through which the entire chart is read.",
+  },
+  {
+    label: "12 Bhavas",
+    desc: "Twelve houses, each governing a domain of life from body and wealth to karma and liberation.",
+  },
+  {
+    label: "9 Grahas",
+    desc: "Nine planets — Sun through Saturn plus Rahu and Ketu — each carrying a distinct quality and agenda.",
+  },
+  {
+    label: "27 Nakshatras",
+    desc: "Lunar mansions that add fine-grain texture to every planet's placement, mood and timing.",
+  },
+  {
+    label: "Vimshottari Dasha",
+    desc: "A 120-year planetary period system that tracks which graha is active and what themes it brings forward.",
+  },
 ];
 
 function ChartExplainerSection() {
   return (
     <section className="py-12 lg:py-20" style={{ backgroundColor: "#fdf2e1" }}>
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
-        <div
-          className="grid gap-12 items-center grid-cols-1 lg:grid-cols-2"
-        >
+        <div className="grid gap-12 items-center grid-cols-1 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3">The Vedic Chart</p>
             <h2
@@ -388,15 +485,23 @@ function ChartExplainerSection() {
             >
               What your kundli actually shows
             </h2>
-            <p className="font-body text-muted mb-8" style={{ fontSize: "18px", lineHeight: 1.65 }}>
-              Your kundli is a map of the sky at the moment of your birth. Five layers of meaning stack within it, each revealing a different dimension of your karma.
+            <p
+              className="font-body text-muted mb-8"
+              style={{ fontSize: "18px", lineHeight: 1.65 }}
+            >
+              Your kundli is a map of the sky at the moment of your birth. Five
+              layers of meaning stack within it, each revealing a different
+              dimension of your karma.
             </p>
             <ul className="space-y-5">
               {EXPLAINER_ITEMS.map(({ label, desc }) => (
                 <li key={label} className="flex gap-4">
                   <span
                     className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                    style={{ background: "linear-gradient(160deg, #ffc881 6%, #b4690e 95%)" }}
+                    style={{
+                      background:
+                        "linear-gradient(160deg, #ffc881 6%, #b4690e 95%)",
+                    }}
                     aria-hidden="true"
                   >
                     <svg viewBox="0 0 10 10" width="10" height="10">
@@ -404,11 +509,18 @@ function ChartExplainerSection() {
                     </svg>
                   </span>
                   <div>
-                    <span className="font-display font-semibold text-ink" style={{ fontSize: "15px" }}>
+                    <span
+                      className="font-display font-semibold text-ink"
+                      style={{ fontSize: "15px" }}
+                    >
                       {label}
                     </span>
-                    <span className="font-body text-muted" style={{ fontSize: "16px" }}>
-                      {" — "}{desc}
+                    <span
+                      className="font-body text-muted"
+                      style={{ fontSize: "16px" }}
+                    >
+                      {" — "}
+                      {desc}
                     </span>
                   </div>
                 </li>
@@ -442,15 +554,14 @@ function AboutSection() {
   return (
     <section className="py-12 lg:py-20" style={{ backgroundColor: "#fdf2e1" }}>
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
-        <div
-          className="grid gap-14 items-center grid-cols-1 lg:grid-cols-[1fr_1.4fr]"
-        >
+        <div className="grid gap-14 items-center grid-cols-1 lg:grid-cols-[1fr_1.4fr]">
           {/* Portrait placeholder */}
           <div
             className="mx-auto w-full max-w-[360px]"
             style={{
               aspectRatio: "3 / 4",
-              backgroundImage: "repeating-linear-gradient(45deg, #f6dcb6 11px, #fbe8c9 22px)",
+              backgroundImage:
+                "repeating-linear-gradient(45deg, #f6dcb6 11px, #fbe8c9 22px)",
               border: "1px solid #e0c39a",
               borderRadius: "10px",
             }}
@@ -467,28 +578,50 @@ function AboutSection() {
             >
               Acharya Prakash Vedic
             </h2>
-            <p className="font-body text-muted mb-5" style={{ fontSize: "18px", lineHeight: 1.7 }}>
-              Trained in the classical Parashari tradition, Acharya Prakash Vedic reads charts with one guiding principle: the truth, practically told. His Vedic Kundli readings reveal what is hidden in your birth chart and show you when your luck will turn.
+            <p
+              className="font-body text-muted mb-5"
+              style={{ fontSize: "18px", lineHeight: 1.7 }}
+            >
+              Trained in the classical Parashari tradition, Acharya Prakash
+              Vedic reads charts with one guiding principle: the truth,
+              practically told. His Vedic Kundli readings reveal what is hidden
+              in your birth chart and show you when your luck will turn.
             </p>
-            <p className="font-body text-muted" style={{ fontSize: "18px", lineHeight: 1.7 }}>
-              Whether the question is love, career or a life at a crossroads, his practice blends classical texts — the Brihat Parashara Hora Shastra and Phaladeepika — with grounded, actionable remedies. No fear, no upselling, only clarity.
+            <p
+              className="font-body text-muted"
+              style={{ fontSize: "18px", lineHeight: 1.7 }}
+            >
+              Whether the question is love, career or a life at a crossroads,
+              his practice blends classical texts — the Brihat Parashara Hora
+              Shastra and Phaladeepika — with grounded, actionable remedies. No
+              fear, no upselling, only clarity.
             </p>
             <div className="mt-8 flex flex-wrap items-start gap-6">
               {[
-                { stat: "18+",    label: "Years of practice" },
-                { stat: "40k",    label: "Charts read" },
-                { stat: "4.9★",   label: "Across 6,200 reviews", star: true },
+                { stat: "18+", label: "Years of practice" },
+                { stat: "40k", label: "Charts read" },
+                { stat: "4.9★", label: "Across 6,200 reviews", star: true },
               ].map(({ stat, label, star }) => (
                 <div key={label}>
                   <p
                     className="font-display font-semibold text-ink"
                     style={{ fontSize: "28px" }}
                   >
-                    {star
-                      ? <>{stat.replace("★", "")}<span style={{ color: "#e59a2e" }}>★</span></>
-                      : stat}
+                    {star ? (
+                      <>
+                        {stat.replace("★", "")}
+                        <span style={{ color: "#e59a2e" }}>★</span>
+                      </>
+                    ) : (
+                      stat
+                    )}
                   </p>
-                  <p className="font-body text-muted" style={{ fontSize: "14px" }}>{label}</p>
+                  <p
+                    className="font-body text-muted"
+                    style={{ fontSize: "14px" }}
+                  >
+                    {label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -515,7 +648,8 @@ function CtaBandSection() {
       <div
         className="mx-auto max-w-[1200px] rounded-hero text-center px-5 lg:px-8 py-11 lg:py-[72px]"
         style={{
-          background: "linear-gradient(160deg, #ffc881 6%, #b4690e 45%, #b4690e 60%, #ffc881 95%)",
+          background:
+            "linear-gradient(160deg, #ffc881 6%, #b4690e 45%, #b4690e 60%, #ffc881 95%)",
         }}
       >
         <p className="eyebrow mb-4" style={{ color: "#5a2e1c" }}>
@@ -531,7 +665,8 @@ function CtaBandSection() {
           className="font-body mx-auto mb-10 max-w-[540px]"
           style={{ fontSize: "20px", color: "#4a1a08", lineHeight: 1.6 }}
         >
-          Let us help you read it. Book a private consultation with Acharya Prakash Vedic.
+          Let us help you read it. Book a private consultation with Acharya
+          Prakash Vedic.
         </p>
         <Link
           href="/consultations"
