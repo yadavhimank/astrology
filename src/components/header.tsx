@@ -61,7 +61,7 @@ export function Header() {
             <Logo className="h-[38px] w-[38px]" />
             <div>
               <p className="font-display font-bold leading-none tracking-[0.03em] text-ink text-lg lg:text-xl">
-                DIVYADRISHTI
+                ASTRO PRAKASH
               </p>
               <p
                 className="font-body mt-0.5 tracking-widest text-amber hidden sm:block"
@@ -171,7 +171,7 @@ export function Header() {
                 <Logo className="h-[34px] w-[34px]" />
                 <div>
                   <p className="font-display font-bold leading-none tracking-[0.03em] text-ink text-lg">
-                    DIVYADRISHTI
+                    ASTRO PRAKASH
                   </p>
                   <p
                     className="font-body mt-0.5 tracking-widest text-amber"

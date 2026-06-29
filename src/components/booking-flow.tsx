@@ -247,7 +247,7 @@ function Step1({
         Choose a date
       </h3>
       <p className="font-body text-muted mb-7" style={{ fontSize: "17px" }}>
-        Acharya Vivek reads Monday–Saturday. Pick a day in the next two weeks.
+        Acharya Prakash Vedic reads Monday–Saturday. Pick a day in the next two weeks.
       </p>
 
       {/* Date grid */}
@@ -568,7 +568,7 @@ function Step3({
         Your sitting is reserved
       </h3>
       <p className="font-body text-muted mb-8" style={{ fontSize: "17px" }}>
-        Acharya Vivek will write to you with the meeting link and any preparation notes.
+        Acharya Prakash Vedic will write to you with the meeting link and any preparation notes.
       </p>
 
       {/* Details */}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
@@ -11,6 +11,8 @@ const cinzel = Cinzel({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 const cormorant = Cormorant_Garamond({
@@ -18,11 +20,25 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "Divyadrishti — Vedic Astrology",
-  description: "Authentic Vedic astrology — kundli readings, gemstone guidance and remedies from Acharya Vivek Shastri.",
+  metadataBase: new URL("https://astroprakash.com"),
+  title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+  description: "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
+  alternates: {
+    canonical: "https://astroprakash.com",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

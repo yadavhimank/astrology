@@ -4,80 +4,132 @@ interface StepperProps {
 }
 
 export function Stepper({ steps, current }: StepperProps) {
+  const progress = steps.length > 1 ? current / (steps.length - 1) : 0;
+
   return (
     <div
-      className="mx-auto flex w-full items-center"
-      style={{ maxWidth: "760px" }}
+      className="mx-auto w-full"
+      style={{ maxWidth: "520px" }}
       aria-label="Progress"
     >
-      {steps.map((label, i) => {
-        const done   = i < current;
-        const active = i === current;
+      {/* Track + circles */}
+      <div className="relative">
 
-        return (
-          <div key={label} className="flex flex-1 items-center">
-            {/* Connector bar before each step except the first */}
-            {i > 0 && (
-              <div
-                className="flex-1"
-                style={{
-                  height: "2px",
-                  background: done || active ? "#b4690e" : "#e0c39a",
-                  transition: "background 0.2s",
-                }}
-              />
-            )}
+        {/* ── Track line (absolute, inset by circle radius) ── */}
+        <div
+          style={{
+            position: "absolute",
+            top: "21px",         // half of 42px circle height
+            left: "21px",        // half of circle width — starts at centre of first circle
+            right: "21px",       // ends at centre of last circle
+            height: "2px",
+            background: "#e4d5be",
+            borderRadius: "2px",
+            zIndex: 0,
+          }}
+        >
+          {/* Fill — grows left-to-right as steps complete */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: `${progress * 100}%`,
+              background: "linear-gradient(to right, #ffc881, #b4690e)",
+              borderRadius: "2px",
+              transition: "width 0.35s ease",
+            }}
+          />
+        </div>
 
-            {/* Step circle + label */}
-            <div className="flex flex-col items-center gap-2">
+        {/* ── Circles row — justify-between puts them at equal positions ── */}
+        <div
+          className="relative flex justify-between"
+          style={{ zIndex: 1 }}
+        >
+          {steps.map((label, i) => {
+            const done   = i < current;
+            const active = i === current;
+
+            return (
               <div
-                className="flex h-[42px] w-[42px] items-center justify-center rounded-full font-display font-bold transition-all duration-200"
-                style={
-                  done
-                    ? {
-                        backgroundColor: "#b4690e",
-                        border: "2px solid #b4690e",
-                        color: "#fff7ec",
-                      }
-                    : active
-                    ? {
-                        background:
-                          "linear-gradient(160deg, #ffc881 6%, #b4690e 45%, #b4690e 60%, #ffc881 95%)",
-                        border: "2px solid #b4690e",
-                        color: "#3a1306",
-                        fontSize: "16px",
-                      }
-                    : {
-                        backgroundColor: "transparent",
-                        border: "2px solid #e0c39a",
-                        color: "#8b5e3c",
-                        fontSize: "16px",
-                      }
-                }
-                aria-current={active ? "step" : undefined}
+                key={label}
+                className="flex flex-col items-center"
+                style={{ gap: "10px" }}
               >
-                {done ? (
-                  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                    <path d="M13.5 3.5L6.5 12 2.5 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  </svg>
-                ) : (
-                  <span style={{ fontSize: "15px" }}>{i + 1}</span>
-                )}
+                {/* Circle */}
+                <div
+                  style={{
+                    width: "42px",
+                    height: "42px",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: "var(--font-display)",
+                    fontWeight: "700",
+                    fontSize: "15px",
+                    flexShrink: 0,
+                    transition: "background 0.25s, border-color 0.25s, box-shadow 0.25s",
+                    ...(done
+                      ? {
+                          background: "#b4690e",
+                          border: "2px solid #b4690e",
+                          color: "#fff7ec",
+                          boxShadow: "0 0 0 4px rgba(180,105,14,0.12)",
+                        }
+                      : active
+                      ? {
+                          background:
+                            "linear-gradient(160deg, #ffc881 6%, #b4690e 50%, #ffc881 95%)",
+                          border: "2px solid #b4690e",
+                          color: "#3a1306",
+                          boxShadow: "0 0 0 5px rgba(180,105,14,0.15)",
+                        }
+                      : {
+                          background: "#fffaf2",
+                          border: "2px solid #e4d5be",
+                          color: "#b0916e",
+                        }),
+                  }}
+                  aria-current={active ? "step" : undefined}
+                >
+                  {done ? (
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M2.5 8L6.5 12L13.5 4" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </div>
+
+                {/* Label */}
+                <span
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "10px",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.14em",
+                    color: done || active ? "#b4690e" : "#b0916e",
+                    whiteSpace: "nowrap",
+                    fontWeight: done || active ? 600 : 400,
+                  }}
+                >
+                  {label}
+                </span>
               </div>
-
-              <span
-                className="hidden font-display text-[11px] uppercase tracking-[0.1em] sm:block"
-                style={{ color: active ? "#b4690e" : done ? "#b4690e" : "#8b5e3c" }}
-              >
-                {label}
-              </span>
-            </div>
-
-            {/* Connector bar after the last step fills to edge */}
-            {i === steps.length - 1 && <div className="flex-1" />}
-          </div>
-        );
-      })}
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

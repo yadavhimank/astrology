@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useTransition } from "react";
 import { GEMS, RUDS } from "@/lib/data";
 import { ProductCard } from "./product-card";
 
@@ -168,6 +168,7 @@ export function CombinedShopLayout() {
   const [priceIdx,         setPriceIdx]         = useState(0);
   const [sort,             setSort]             = useState<SortKey>("recommended");
   const [drawerOpen,       setDrawerOpen]       = useState(false);
+  const [, startTransition]                     = useTransition();
 
   // Lock body scroll when drawer is open
   useEffect(() => {
@@ -213,8 +214,15 @@ export function CombinedShopLayout() {
     return arr.includes(val) ? arr.filter(v => v !== val) : [...arr, val];
   }
   function clearAll() {
-    setTypeFilter("all"); setSelectedPlanets([]); setSelectedBenefits([]); setPriceIdx(0);
+    startTransition(() => {
+      setTypeFilter("all"); setSelectedPlanets([]); setSelectedBenefits([]); setPriceIdx(0);
+    });
   }
+
+  function handleSetTypeFilter(v: TypeFilter) { startTransition(() => setTypeFilter(v)); }
+  function handleSetSelectedPlanets(v: string[]) { startTransition(() => setSelectedPlanets(v)); }
+  function handleSetSelectedBenefits(v: string[]) { startTransition(() => setSelectedBenefits(v)); }
+  function handleSetPriceIdx(v: number) { startTransition(() => setPriceIdx(v)); }
 
   const activeFilterCount =
     (typeFilter !== "all" ? 1 : 0) +
@@ -223,8 +231,10 @@ export function CombinedShopLayout() {
     (priceIdx !== 0 ? 1 : 0);
 
   const filterProps = {
-    typeFilter, setTypeFilter, selectedPlanets, setSelectedPlanets,
-    selectedBenefits, setSelectedBenefits, priceIdx, setPriceIdx,
+    typeFilter,  setTypeFilter:       handleSetTypeFilter,
+    selectedPlanets, setSelectedPlanets:   handleSetSelectedPlanets,
+    selectedBenefits, setSelectedBenefits: handleSetSelectedBenefits,
+    priceIdx,    setPriceIdx:         handleSetPriceIdx,
     planets, benefits, toggle,
   };
 
@@ -328,7 +338,7 @@ export function CombinedShopLayout() {
       <div className="grid gap-8 grid-cols-1 lg:grid-cols-[220px_1fr]">
 
         {/* Desktop sidebar */}
-        <aside className="hidden lg:block" style={{ alignSelf: "start", position: "sticky", top: "88px" }}>
+        <aside role="complementary" aria-label="Product filters" className="hidden lg:block" style={{ alignSelf: "start", position: "sticky", top: "88px" }}>
           <div className="rounded-[14px] border border-[#e8ddd0] bg-white px-4 py-3">
             <div className="flex items-center justify-between mb-1 pb-3 border-b border-[#f0e8dc]">
               <p className="font-display text-[12px] uppercase tracking-[0.18em] font-semibold" style={{ color: "#3a1306" }}>

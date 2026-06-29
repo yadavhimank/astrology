@@ -1,17 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SERVICES, ZODIAC, TITHI, VARA, YOGA, NAKSHATRA } from "@/lib/data";
+import { SERVICES, TITHI, VARA, YOGA, NAKSHATRA } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Divyadrishti — Vedic Astrology & Jyotish",
+  title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
   description:
-    "One-to-one Vedic astrology readings with Acharya Vivek Shastri. Free Janam Kundli, consultations, energised gemstones & rudraksha.",
+    "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
+  alternates: { canonical: "https://astroprakash.com" },
+  openGraph: {
+    title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+    description:
+      "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Astro Prakash Vedic — Accurate Vedic Predictions | Kundli, Gemstones & Consultations",
+    description:
+      "Accurate Vedic astrology by Acharya Prakash Vedic. Get your free Janam Kundli, book a one-to-one consultation, and shop lab-certified gemstones & rudraksha.",
+    images: ["/og-default.jpg"],
+  },
 };
 import { computeChart } from "@/lib/kundli-engine";
-import { KundliTool } from "@/components/kundli-tool";
 import { ChartExplainerPanel } from "@/components/chart-explainer-panel";
 import { ServiceCard } from "@/components/service-card";
-import { ShopPreview } from "@/components/shop-preview";
+import { LazyKundliTool } from "@/components/lazy-kundli-tool";
+import { LazyBelowFold } from "@/components/lazy-below-fold";
+import {
+  OrganizationSchema,
+  WebSiteSchema,
+  SiteNavigationSchema,
+} from "@/components/schema";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -153,22 +176,23 @@ function HeroSection() {
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-[860px] px-6 text-center">
         <p className="eyebrow mb-5" style={{ color: "#ffc881" }}>
-          Jyotish Vidya · Since the Vedas
+          Astro Prakash Vedic · Jyotish Vidya
         </p>
         <h1
           className="font-display font-semibold text-cream leading-tight mb-6"
           style={{ fontSize: "clamp(40px, 7vw, 80px)" }}
         >
-          Read the language of the{" "}
+          Accurate Predictions for Love,{" "}
           <em className="font-body italic gold-text not-italic" style={{ fontStyle: "italic" }}>
-            stars
-          </em>
+            Career
+          </em>{" "}
+          & More
         </h1>
         <p
           className="font-body mx-auto mb-10 max-w-[620px]"
           style={{ fontSize: "20px", color: "#ecd0b0", lineHeight: 1.6 }}
         >
-          Authentic Vedic astrology rooted in the sidereal sky. Decode your janam kundli, find your gemstone, and walk your dharma with clarity.
+          Feeling stuck in life or lost about your future? Astro Prakash Vedic provides accurate Vedic Kundli reports that reveal the answers hidden in your Janam Kundli and help you understand when your luck will improve.
         </p>
 
         {/* CTAs */}
@@ -333,7 +357,7 @@ function KundliToolSection() {
             Enter your birth details and we cast your sidereal Lagna chart instantly, in the North Indian style.
           </p>
         </div>
-        <KundliTool />
+        <LazyKundliTool />
       </div>
     </section>
   );
@@ -409,128 +433,8 @@ function ChartExplainerSection() {
   );
 }
 
-// ─── Section: Zodiac Strip ───────────────────────────────────────────────────
-
-function ZodiacSection() {
-  return (
-    <section className="py-12 lg:py-20">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
-        <div className="text-center mb-12">
-          <p className="eyebrow mb-3">Rashifal</p>
-          <h2
-            className="font-display font-semibold text-ink mb-4"
-            style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}
-          >
-            Your sign today
-          </h2>
-          <p className="font-body text-muted mx-auto max-w-[680px]" style={{ fontSize: "20px" }}>
-            A daily glance. For the real story, read your whole chart.
-          </p>
-        </div>
-        <div
-          className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-        >
-          {ZODIAC.map((sign) => (
-            <div
-              key={sign.name}
-              className="rounded-card border border-line bg-card text-center transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-sm"
-              style={{ padding: "22px 14px" }}
-            >
-              <div className="mb-2 font-body" style={{ fontSize: "26px", color: "#b4690e" }}>
-                {sign.glyph}
-              </div>
-              <p
-                className="font-display font-semibold text-ink mb-0.5"
-                style={{ fontSize: "13px", letterSpacing: "0.04em" }}
-              >
-                {sign.name}
-              </p>
-              <p className="font-body text-muted2 mb-2" style={{ fontSize: "11px" }}>
-                {sign.dates}
-              </p>
-              <p className="font-body italic" style={{ fontSize: "13px", color: "#6a4520", lineHeight: 1.4 }}>
-                &ldquo;{sign.vibe}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── Section: Shop Preview ───────────────────────────────────────────────────
-
-
-// ─── Section: Testimonials ───────────────────────────────────────────────────
-
-const TESTIMONIALS = [
-  {
-    quote:  "He read my dasha to the month. The career shift he predicted for 2024 happened almost on cue.",
-    author: "Rohan M., Pune",
-  },
-  {
-    quote:  "Our kundli milan session was honest, not sugar-coated. The remedies brought real calm to the family.",
-    author: "Sneha & Arjun, Delhi",
-  },
-  {
-    quote:  "The yellow sapphire he recommended came certified, and I felt the difference within weeks.",
-    author: "Lakshmi V., Chennai",
-  },
-];
-
-function TestimonialsSection() {
-  return (
-    <section className="py-12 lg:py-20">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
-        <div className="text-center mb-12">
-          <p className="eyebrow mb-3">In their words</p>
-          <h2
-            className="font-display font-semibold text-ink"
-            style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}
-          >
-            Trusted across generations
-          </h2>
-        </div>
-        <div
-          className="grid gap-6 grid-cols-1 lg:grid-cols-3"
-        >
-          {TESTIMONIALS.map(({ quote, author }) => (
-            <div
-              key={author}
-              className="rounded-card border border-line bg-card"
-              style={{ padding: "34px 30px" }}
-            >
-              <p
-                className="font-body italic text-ink2 mb-6"
-                style={{ fontSize: "18px", lineHeight: 1.65 }}
-              >
-                &ldquo;{quote}&rdquo;
-              </p>
-              <div className="flex items-center gap-3">
-                <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                  style={{ background: "linear-gradient(135deg, #fdf2e1, #fbe8c9)" }}
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#b4690e" strokeWidth="1.5">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                  </svg>
-                </div>
-                <span
-                  className="font-display text-[12px] uppercase tracking-[0.1em]"
-                  style={{ color: "#b4690e" }}
-                >
-                  {author}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+// (loaded dynamically below)
 
 // ─── Section: About ──────────────────────────────────────────────────────────
 
@@ -551,7 +455,7 @@ function AboutSection() {
               borderRadius: "10px",
             }}
             role="img"
-            aria-label="Portrait of Acharya Vivek Shastri"
+            aria-label="Portrait of Acharya Prakash Vedic"
           />
 
           {/* Bio */}
@@ -561,13 +465,13 @@ function AboutSection() {
               className="font-display font-semibold text-ink mb-6"
               style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}
             >
-              Acharya Vivek Shastri
+              Acharya Prakash Vedic
             </h2>
             <p className="font-body text-muted mb-5" style={{ fontSize: "18px", lineHeight: 1.7 }}>
-              A third-generation jyotishi trained in the Parashari tradition, Acharya Vivek has spent eighteen years reading charts with one rule: the truth, gently told.
+              Trained in the classical Parashari tradition, Acharya Prakash Vedic reads charts with one guiding principle: the truth, practically told. His Vedic Kundli readings reveal what is hidden in your birth chart and show you when your luck will turn.
             </p>
             <p className="font-body text-muted" style={{ fontSize: "18px", lineHeight: 1.7 }}>
-              His practice blends classical texts, the Brihat Parashara Hora Shastra and Phaladeepika, with a grounded, practical voice. No fear, no upselling, only clarity and a path forward.
+              Whether the question is love, career or a life at a crossroads, his practice blends classical texts — the Brihat Parashara Hora Shastra and Phaladeepika — with grounded, actionable remedies. No fear, no upselling, only clarity.
             </p>
             <div className="mt-8 flex flex-wrap items-start gap-6">
               {[
@@ -587,6 +491,14 @@ function AboutSection() {
                   <p className="font-body text-muted" style={{ fontSize: "14px" }}>{label}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/consultations"
+                className="font-display text-[13px] uppercase tracking-[0.14em] text-amber transition-colors hover:text-ink"
+              >
+                Book a consultation with Acharya Prakash Vedic →
+              </Link>
             </div>
           </div>
         </div>
@@ -619,7 +531,7 @@ function CtaBandSection() {
           className="font-body mx-auto mb-10 max-w-[540px]"
           style={{ fontSize: "20px", color: "#4a1a08", lineHeight: 1.6 }}
         >
-          Let us help you read it. Book a private consultation with Acharya Vivek.
+          Let us help you read it. Book a private consultation with Acharya Prakash Vedic.
         </p>
         <Link
           href="/consultations"
@@ -639,14 +551,15 @@ export default function Home() {
   const panchang = getPanchang();
   return (
     <main>
+      <OrganizationSchema />
+      <WebSiteSchema />
+      <SiteNavigationSchema />
       <HeroSection />
       <PanchangSection p={panchang} />
       <ServicesSection />
       <KundliToolSection />
       <ChartExplainerSection />
-      <ZodiacSection />
-      <ShopPreview />
-      <TestimonialsSection />
+      <LazyBelowFold />
       <AboutSection />
       <CtaBandSection />
     </main>

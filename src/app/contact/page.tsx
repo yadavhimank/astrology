@@ -1,13 +1,37 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Accordion } from "@/components/accordion";
 import { ContactForm } from "@/components/contact-form";
+import {
+  ContactLocalBusinessSchema,
+  ContactFaqSchema,
+  BreadcrumbSchema,
+} from "@/components/schema";
 
 export const metadata: Metadata = {
-  title: "Contact — Divyadrishti",
+  title: "Contact Astro Prakash Vedic — Vedic Astrology Consultation Queries",
   description:
-    "Questions about a reading, an order, or just curious? We respond within one working day.",
+    "Get in touch with Acharya Prakash Vedic. Questions about bookings, orders, gemstones, or your kundli? We respond within one working day.",
+  alternates: { canonical: "https://astroprakash.com/contact" },
+  openGraph: {
+    title: "Contact Astro Prakash Vedic — Vedic Astrology Consultation Queries",
+    description:
+      "Get in touch with Acharya Prakash Vedic. Questions about bookings, orders, gemstones, or your kundli? We respond within one working day.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com/contact",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Astro Prakash Vedic — Vedic Astrology Consultation Queries",
+    description:
+      "Get in touch with Acharya Prakash Vedic. Questions about bookings, orders, gemstones, or your kundli? We respond within one working day.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 // ─── Info cards ───────────────────────────────────────────────────────────────
@@ -37,7 +61,7 @@ const INFO_CARDS = [
       </svg>
     ),
     title: "Email",
-    lines: ["consult@divyadrishti.in", "We reply within 24 hours"],
+    lines: ["consult@astroprakash.com", "We reply within 24 hours"],
   },
   {
     icon: (
@@ -124,6 +148,14 @@ const FAQ = [
 export default function ContactPage() {
   return (
     <main>
+      <ContactLocalBusinessSchema />
+      <ContactFaqSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home",    url: "https://astroprakash.com" },
+          { name: "Contact", url: "https://astroprakash.com/contact" },
+        ]}
+      />
       {/* 1. Banner */}
       <PageBanner
         eyebrow="Get in touch"
@@ -152,11 +184,18 @@ export default function ContactPage() {
             <div>
               <p className="eyebrow mb-3">Write to us</p>
               <h2
-                className="font-display font-semibold text-ink mb-8"
+                className="font-display font-semibold text-ink mb-3"
                 style={{ fontSize: "clamp(26px, 3.5vw, 38px)" }}
               >
                 Send a message
               </h2>
+              <p className="font-body text-muted mb-8" style={{ fontSize: "15px" }}>
+                Or{" "}
+                <Link href="/consultations" className="text-amber hover:text-ink transition-colors underline underline-offset-2">
+                  book a Vedic astrology consultation directly
+                </Link>
+                {" "}— no message needed.
+              </p>
               <ContactForm />
             </div>
 

@@ -4,7 +4,7 @@ interface LogoProps {
 
 export function Logo({ className }: LogoProps) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-label="Divyadrishti">
+    <svg viewBox="0 0 64 64" className={className} aria-label="Astro Prakash Vedic">
       <circle cx="32" cy="32" r="30" fill="none" stroke="#c89247" strokeWidth="1.6" />
       <g stroke="#c89247" strokeWidth="1.3">
         <line x1="32" y1="2"  x2="32" y2="10" />

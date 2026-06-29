@@ -3,16 +3,42 @@ import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { KundliSection } from "@/components/kundli-section";
+import { KundliAppSchema, BreadcrumbSchema } from "@/components/schema";
 
 export const metadata: Metadata = {
-  title: "Free Janam Kundli — Divyadrishti",
+  title: "Free Janam Kundli Online — Sidereal Birth Chart Generator | Astro Prakash Vedic",
   description:
-    "Generate your sidereal Lagna chart instantly. North Indian style, Lahiri ayanamsa, with Lagna, Moon, Sun and all nine grahas.",
+    "Generate your free Janam Kundli instantly. Sidereal Lagna chart in North Indian style with all 9 graha placements, nakshatras, and house positions. Lahiri ayanamsa.",
+  alternates: { canonical: "https://astroprakash.com/kundli" },
+  openGraph: {
+    title: "Free Janam Kundli Online — Sidereal Birth Chart Generator | Astro Prakash Vedic",
+    description:
+      "Generate your free Janam Kundli instantly. Sidereal Lagna chart in North Indian style with all 9 graha placements, nakshatras, and house positions. Lahiri ayanamsa.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com/kundli",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Janam Kundli Online — Sidereal Birth Chart Generator | Astro Prakash Vedic",
+    description:
+      "Generate your free Janam Kundli instantly. Sidereal Lagna chart in North Indian style with all 9 graha placements, nakshatras, and house positions. Lahiri ayanamsa.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function KundliPage() {
   return (
     <main>
+      <KundliAppSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home",       url: "https://astroprakash.com" },
+          { name: "Free Kundli", url: "https://astroprakash.com/kundli" },
+        ]}
+      />
       {/* 1. Banner */}
       <PageBanner
         eyebrow="Free Tool"

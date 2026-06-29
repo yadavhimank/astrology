@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Gem, Rudraksha } from "@/lib/types";
 import { GemSVG, RudSVG, inr } from "@/lib/helpers";
 import { useCart } from "@/lib/cart-context";
@@ -100,6 +101,17 @@ export function ProductCard({ item, type, index }: ProductCardProps) {
             View Lab Certificate
           </button>
         </div>
+        {type === "gem" && (
+          <div className="mt-2.5 border-t border-[#f0e8dc] pt-2.5">
+            <Link
+              href="/service/gemstone"
+              className="font-body transition-colors hover:text-ink"
+              style={{ fontSize: "12px", color: "#a87d59" }}
+            >
+              Which stone is right for you? Book a gemstone consultation →
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

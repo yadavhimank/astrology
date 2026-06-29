@@ -139,7 +139,8 @@ function EmptyCart() {
         Add a gemstone or rudraksha to get started.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
-        <Link href="/shop" className="btn btn-solid">Browse the Store</Link>
+        <Link href="/shop" className="btn btn-solid">Browse certified gemstones</Link>
+        <Link href="/shop" className="btn btn-light">Explore rudraksha collection</Link>
       </div>
     </div>
   );

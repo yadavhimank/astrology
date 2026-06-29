@@ -5,6 +5,18 @@ import { SERVICES } from "@/lib/data";
 import { inr } from "@/lib/helpers";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BookingFlow } from "@/components/booking-flow";
+import { ServiceDetailSchema, ServiceBreadcrumbSchema } from "@/components/schema";
+
+// ─── Related services map ─────────────────────────────────────────────────────
+
+const RELATED: Record<string, [string, string]> = {
+  "janam-kundli":   ["kundli-milan",     "career-finance"],
+  "kundli-milan":   ["janam-kundli",     "gemstone"],
+  "career-finance": ["janam-kundli",     "muhurat"],
+  "gemstone":       ["janam-kundli",     "vastu"],
+  "vastu":          ["gemstone",         "muhurat"],
+  "muhurat":        ["career-finance",   "janam-kundli"],
+};
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
@@ -21,10 +33,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const svc = SERVICES.find((s) => s.slug === slug);
-  if (!svc) return { title: "Service — Divyadrishti" };
+  if (!svc) return { title: "Service — Astro Prakash Vedic" };
+  const title = `${svc.name} — Vedic Astrology Consultation | Astro Prakash Vedic`;
+  const description = `${svc.short} Book a ${svc.duration} session with Acharya Prakash Vedic. ₹${svc.price.toLocaleString("en-IN")}.`;
+  const url = `https://astroprakash.com/service/${svc.slug}`;
   return {
-    title: `${svc.name} — Divyadrishti`,
-    description: svc.short,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      siteName: "Astro Prakash Vedic",
+      locale: "en_IN",
+      url,
+      images: [{ url: "/og-default.jpg" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og-default.jpg"],
+    },
   };
 }
 
@@ -102,7 +133,7 @@ const QUOTES: Record<string, { text: string; author: string }> = {
 };
 
 const DEFAULT_QUOTE = {
-  text:   "Acharya Vivek reads with clarity and without alarmism. He gave us time for every question and sent a clear written summary the same evening.",
+  text:   "Acharya Prakash Vedic reads with clarity and without alarmism. He gave us time for every question and sent a clear written summary the same evening.",
   author: "Priya K., Bengaluru",
 };
 
@@ -121,6 +152,8 @@ export default async function ServicePage({
 
   return (
     <main>
+      <ServiceDetailSchema svc={svc} />
+      <ServiceBreadcrumbSchema svc={svc} />
       {/* Breadcrumb */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7 pt-8 pb-2">
         <Breadcrumb
@@ -290,13 +323,52 @@ export default async function ServicePage({
         </div>
       </section>
 
+      {/* ── Related services ──────────────────────────────────────────────── */}
+      {RELATED[slug] && (() => {
+        const related = RELATED[slug].map(s => SERVICES.find(x => x.slug === s)).filter(Boolean);
+        return related.length > 0 ? (
+          <section className="py-10 lg:py-14">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
+              <p
+                className="font-display text-[11px] uppercase tracking-[0.18em] mb-6 text-center"
+                style={{ color: "#b4690e" }}
+              >
+                Related services
+              </p>
+              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 max-w-[680px] mx-auto">
+                {related.map(r => (
+                  <Link
+                    key={r!.slug}
+                    href={`/service/${r!.slug}`}
+                    className="flex items-start gap-4 rounded-card border border-line bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm"
+                    style={{ padding: "18px 20px" }}
+                  >
+                    <div>
+                      <p className="font-display font-semibold text-ink mb-1" style={{ fontSize: "15px" }}>
+                        {r!.name}
+                      </p>
+                      <p className="font-body text-muted" style={{ fontSize: "14px", lineHeight: 1.5 }}>
+                        {r!.short}
+                      </p>
+                      <p className="font-display mt-2" style={{ fontSize: "12px", color: "#b4690e" }}>
+                        {inr(r!.price)} · {r!.duration}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null;
+      })()}
+
       {/* ── CTA to all consultations ───────────────────────────────────────── */}
       <div className="py-8 text-center">
         <Link
           href="/consultations"
           className="font-display text-[12px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-amber"
         >
-          ← View all consultations
+          ← View all Vedic astrology consultations
         </Link>
       </div>
     </main>

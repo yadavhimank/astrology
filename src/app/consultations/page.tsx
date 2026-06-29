@@ -5,11 +5,34 @@ import { PageBanner } from "@/components/page-banner";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ServiceCard } from "@/components/service-card";
 import { Accordion } from "@/components/accordion";
+import {
+  ConsultationsListSchema,
+  ConsultationsFaqSchema,
+  BreadcrumbSchema,
+} from "@/components/schema";
 
 export const metadata: Metadata = {
-  title: "Consultations — Divyadrishti",
+  title: "Vedic Astrology Consultations — Kundli Reading, Kundli Milan, Career & More | Astro Prakash Vedic",
   description:
-    "One-to-one Vedic astrology readings with Acharya Vivek Shastri. Janam Kundli, Kundli Milan, Career, Gemstone, Vastu and Muhurat consultations.",
+    "Book a private birth chart reading with Acharya Prakash Vedic. Janam Kundli analysis, Kundli Milan for marriage, career & finance guidance, gemstone recommendation, Vastu and Muhurat consultations.",
+  alternates: { canonical: "https://astroprakash.com/consultations" },
+  openGraph: {
+    title: "Vedic Astrology Consultations — Kundli Reading, Kundli Milan, Career & More | Astro Prakash Vedic",
+    description:
+      "Book a private birth chart reading with Acharya Prakash Vedic. Janam Kundli analysis, Kundli Milan for marriage, career & finance guidance, gemstone recommendation, Vastu and Muhurat consultations.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com/consultations",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vedic Astrology Consultations — Kundli Reading, Kundli Milan, Career & More | Astro Prakash Vedic",
+    description:
+      "Book a private birth chart reading with Acharya Prakash Vedic. Janam Kundli analysis, Kundli Milan for marriage, career & finance guidance, gemstone recommendation, Vastu and Muhurat consultations.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -23,7 +46,7 @@ const HOW_IT_WORKS = [
   {
     n: "2",
     title: "The reading",
-    desc: "Meet Acharya Vivek by call, video or in person. He reads your chart live and answers your questions.",
+    desc: "Meet Acharya Prakash Vedic by call, video or in person. He reads your chart live and answers your questions.",
   },
   {
     n: "3",
@@ -50,7 +73,7 @@ const FAQ_ITEMS = [
   {
     question: "Will you tell me only good things?",
     answer:
-      "No. Acharya Vivek's one rule is the truth, gently told. You will hear the full picture — difficult periods, doshas and all — but always alongside practical, proportionate remedies. Nothing is exaggerated for effect, and nothing that matters is left out.",
+      "No. Acharya Prakash Vedic's one rule is the truth, gently told. You will hear the full picture — difficult periods, doshas and all — but always alongside practical, proportionate remedies. Nothing is exaggerated for effect, and nothing that matters is left out.",
   },
 ];
 
@@ -59,12 +82,20 @@ const FAQ_ITEMS = [
 export default function ConsultationsPage() {
   return (
     <main>
+      <ConsultationsListSchema />
+      <ConsultationsFaqSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home",          url: "https://astroprakash.com" },
+          { name: "Consultations", url: "https://astroprakash.com/consultations" },
+        ]}
+      />
       {/* 1. Banner */}
       <PageBanner
         eyebrow="Consultations"
         title="Guidance for every juncture"
         highlightWord="juncture"
-        subtitle="One-to-one readings of your own birth chart with Acharya Vivek — never a script, never fear-led. Choose what weighs on you."
+        subtitle="One-to-one readings of your own birth chart with Acharya Prakash Vedic — never a script, never fear-led. Choose what weighs on you."
       />
 
       {/* 2. Breadcrumb */}

@@ -41,6 +41,7 @@ function LinkColumn({
           <li key={l.href}>
             <Link
               href={l.href}
+              prefetch={false}
               className="block font-body text-[16px] transition-colors hover:text-[#ffc881]"
               style={{ color: "#cda077" }}
             >
@@ -73,7 +74,7 @@ export function Footer() {
                   className="font-display font-bold leading-none tracking-[0.03em]"
                   style={{ fontSize: "18px", color: "#e4c4a0" }}
                 >
-                  DIVYADRISHTI
+                  ASTRO PRAKASH
                 </p>
                 <p
                   className="font-body tracking-widest mt-1"
@@ -104,7 +105,7 @@ export function Footer() {
             color: "#a87d59",
           }}
         >
-          © Divyadrishti · Vedic Astrology · All rights reserved
+          © Astro Prakash Vedic · All rights reserved
         </div>
       </div>
     </footer>

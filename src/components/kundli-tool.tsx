@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { CITIES } from "@/lib/data";
 import { computeChart, RASHI, NAK } from "@/lib/kundli-engine";
 import type { ChartResult } from "@/lib/kundli-engine";
@@ -213,6 +214,16 @@ export function KundliTool({ onChart }: KundliToolProps = {}) {
             </div>
 
             <KundliChart chart={chart} />
+
+            <div className="mt-5 border-t pt-4" style={{ borderColor: "rgba(200,146,71,0.25)" }}>
+              <Link
+                href="/service/janam-kundli"
+                className="font-display text-[12px] uppercase tracking-[0.14em] transition-colors hover:text-[#ffc881]"
+                style={{ color: "#cda077" }}
+              >
+                Get this chart read by an expert →
+              </Link>
+            </div>
           </>
         ) : (
           <div

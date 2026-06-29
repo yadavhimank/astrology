@@ -3,11 +3,30 @@ import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Accordion } from "@/components/accordion";
+import { LearnArticleSchema, BreadcrumbSchema } from "@/components/schema";
 
 export const metadata: Metadata = {
-  title: "Learn to Read Your Kundli — Divyadrishti",
+  title: "Learn Vedic Astrology — How to Read Your Kundli | Astro Prakash Vedic",
   description:
-    "An introduction to the Vedic birth chart: the five layers, the 12 bhavas, the 9 grahas, nakshatras, dashas and the key terms you need to read your own kundli.",
+    "Understand your birth chart: the 12 bhavas, 9 grahas, 27 nakshatras, Vimshottari dasha, and yogas explained simply. A free guide to reading your Vedic kundli.",
+  alternates: { canonical: "https://astroprakash.com/learn" },
+  openGraph: {
+    title: "Learn Vedic Astrology — How to Read Your Kundli | Astro Prakash Vedic",
+    description:
+      "Understand your birth chart: the 12 bhavas, 9 grahas, 27 nakshatras, Vimshottari dasha, and yogas explained simply. A free guide to reading your Vedic kundli.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com/learn",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learn Vedic Astrology — How to Read Your Kundli | Astro Prakash Vedic",
+    description:
+      "Understand your birth chart: the 12 bhavas, 9 grahas, 27 nakshatras, Vimshottari dasha, and yogas explained simply. A free guide to reading your Vedic kundli.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 // ─── Static data ─────────────────────────────────────────────────────────────
@@ -214,6 +233,13 @@ function StaticChart() {
 export default function LearnPage() {
   return (
     <main>
+      <LearnArticleSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home",  url: "https://astroprakash.com" },
+          { name: "Learn", url: "https://astroprakash.com/learn" },
+        ]}
+      />
       {/* 1. Banner */}
       <PageBanner
         eyebrow="The Vedic Chart"
@@ -408,6 +434,14 @@ export default function LearnPage() {
               </div>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/kundli"
+              className="font-display text-[13px] uppercase tracking-[0.14em] text-amber transition-colors hover:text-ink"
+            >
+              See how these bhavas appear in your own chart →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -472,6 +506,14 @@ export default function LearnPage() {
                 </p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/kundli"
+              className="font-display text-[13px] uppercase tracking-[0.14em] text-amber transition-colors hover:text-ink"
+            >
+              See how these grahas are placed in your Janam Kundli →
+            </Link>
           </div>
         </div>
       </section>

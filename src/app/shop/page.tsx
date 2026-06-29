@@ -1,12 +1,36 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CombinedShopLayout } from "@/components/combined-shop-layout";
+import {
+  GemstonesListSchema,
+  RudrakshaListSchema,
+  BreadcrumbSchema,
+} from "@/components/schema";
 
 export const metadata: Metadata = {
-  title: "Sacred Store — Divyadrishti",
+  title: "Buy Certified Vedic Gemstones & Rudraksha Online — Navratna Collection | Astro Prakash Vedic",
   description:
-    "Lab-certified, energised gemstones and genuine rudraksha. Each piece abhimantrit before dispatch and linked to the graha it strengthens.",
+    "Shop lab-certified, abhimantrit gemstones and genuine rudraksha linked to your birth chart. Ruby, Emerald, Yellow Sapphire, Blue Sapphire, Pearl, Coral & more. 1 Mukhi to 14 Mukhi Rudraksha.",
+  alternates: { canonical: "https://astroprakash.com/shop" },
+  openGraph: {
+    title: "Buy Certified Vedic Gemstones & Rudraksha Online — Navratna Collection | Astro Prakash Vedic",
+    description:
+      "Shop lab-certified, abhimantrit gemstones and genuine rudraksha linked to your birth chart. Ruby, Emerald, Yellow Sapphire, Blue Sapphire, Pearl, Coral & more. 1 Mukhi to 14 Mukhi Rudraksha.",
+    type: "website",
+    siteName: "Astro Prakash Vedic",
+    locale: "en_IN",
+    url: "https://astroprakash.com/shop",
+    images: [{ url: "/og-default.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Buy Certified Vedic Gemstones & Rudraksha Online — Navratna Collection | Astro Prakash Vedic",
+    description:
+      "Shop lab-certified, abhimantrit gemstones and genuine rudraksha linked to your birth chart. Ruby, Emerald, Yellow Sapphire, Blue Sapphire, Pearl, Coral & more. 1 Mukhi to 14 Mukhi Rudraksha.",
+    images: ["/og-default.jpg"],
+  },
 };
 
 // ─── Assurance items ──────────────────────────────────────────────────────────
@@ -64,6 +88,14 @@ const ASSURANCE = [
 export default function ShopPage() {
   return (
     <main>
+      <GemstonesListSchema />
+      <RudrakshaListSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://astroprakash.com" },
+          { name: "Shop", url: "https://astroprakash.com/shop" },
+        ]}
+      />
       {/* 1. Banner */}
       <PageBanner
         eyebrow="The Store"
@@ -91,6 +123,14 @@ export default function ShopPage() {
         style={{ backgroundColor: "#fdf2e1", borderTop: "1px solid #ecd9bf" }}
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-7">
+          <div className="mb-8 text-center">
+            <Link
+              href="/learn"
+              className="font-display text-[13px] uppercase tracking-[0.14em] text-amber transition-colors hover:text-ink"
+            >
+              Learn about rudraksha and gemstones in Vedic tradition →
+            </Link>
+          </div>
           <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {ASSURANCE.map(({ icon, title, desc }) => (
               <div

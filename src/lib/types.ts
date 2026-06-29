@@ -55,3 +55,10 @@ export interface ZodiacSign {
   dates: string;
   vibe: string;
 }
+
+export interface Itra {
+  name: string;
+  desc: string;
+  price: number;
+  benefit: string;
+}
